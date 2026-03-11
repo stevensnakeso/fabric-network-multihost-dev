@@ -1,4 +1,5 @@
 # Copyright IBM Corp. All Rights Reserved.
+# 
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -229,7 +230,7 @@ peer:
       # default value is true, i.e. state transfer is active
       # and takes care to sync up missing blocks allowing
       # lagging peer to catch up to speed with rest network
-      enabled: false
+      enabled: true
       # checkInterval interval to check whether peer is lagging behind enough to
       # request blocks via state transfer from another peer.
       checkInterval: 10s
@@ -511,7 +512,9 @@ chaincode:
     name:
 
   # Generic builder environment, suitable for most chaincode types
-  builder: $(DOCKER_NS)/fabric-ccenv:$(TWO_DIGIT_VERSION)
+  #builder: $(DOCKER_NS)/fabric-ccenv:$(TWO_DIGIT_VERSION)
+  #builder: fabric-ccenv:latest
+  builder: my_image:latest
 
   # Enables/disables force pulling of the base docker images (listed below)
   # during user chaincode instantiation.
@@ -520,10 +523,12 @@ chaincode:
 
   golang:
     # golang will never need more than baseos
-    runtime: $(DOCKER_NS)/fabric-baseos:$(TWO_DIGIT_VERSION)
+    #runtime: $(DOCKER_NS)/fabric-baseos:$(TWO_DIGIT_VERSION)
+    runtime: my_image:latest
+    #runtime: fabric-ccenv:latest
 
     # whether or not golang chaincode should be linked dynamically
-    dynamicLink: false
+    dynamicLink: true
 
   java:
     # This is an image based on java:openjdk-8 with addition compiler
@@ -589,9 +594,9 @@ chaincode:
   # Logging section for the chaincode container
   logging:
     # Default level for all loggers within the chaincode container
-    level: info
+    level: debug
     # Override default level for the 'shim' logger
-    shim: warning
+    shim: debug
     # Format for the chaincode container logs
     format: "%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}"
 
